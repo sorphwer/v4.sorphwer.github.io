@@ -1,5 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faFan, faLeaf, faSnowflake, faSun } from '@fortawesome/free-solid-svg-icons'
+import { faFan } from '@fortawesome/free-solid-svg-icons/faFan'
+import { faSun } from '@fortawesome/free-solid-svg-icons/faSun'
+import { faLeaf } from '@fortawesome/free-solid-svg-icons/faLeaf'
+import { faSnowflake } from '@fortawesome/free-solid-svg-icons/faSnowflake'
 
 // The blog's date marker, one icon per quarter of the year:
 // Jan–Mar fan, Apr–Jun sun, Jul–Sep leaf, Oct–Dec snowflake.

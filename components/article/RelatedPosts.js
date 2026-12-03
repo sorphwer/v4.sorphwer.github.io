@@ -1,7 +1,7 @@
 import Link from '@/components/Link'
 import formatDate, { SHORT_DATE } from '@/lib/utils/formatDate'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faTags } from '@fortawesome/free-solid-svg-icons'
+import { faTags } from '@fortawesome/free-solid-svg-icons/faTags'
 import PostArt, { CARD_ART_WIDTH } from './PostArt'
 
 function CardLabel({ kind, label }) {
