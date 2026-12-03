@@ -7,6 +7,7 @@ import Tag from '@/components/Tag'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import siteMetadata from '@/data/siteMetadata'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEdit } from '@fortawesome/free-solid-svg-icons'
 import PostArt from './PostArt'
 import PostToc from './PostToc'
 import RelatedPosts from './RelatedPosts'
@@ -67,7 +68,7 @@ export default function PostArticle({ frontMatter, authorDetails, title, related
                     aria-label="Edit on GitHub"
                     className="ml-1 text-sm text-gray-400 hover:text-primary-600 dark:text-gray-500 dark:hover:text-primary-400"
                   >
-                    <FontAwesomeIcon icon="edit" />
+                    <FontAwesomeIcon icon={faEdit} />
                   </Link>
                 )}
               </div>

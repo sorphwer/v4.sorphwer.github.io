@@ -2,6 +2,7 @@ import Link from 'next/link'
 import kebabCase from '@/lib/utils/kebabCase'
 import { filterHref } from '@/lib/utils/postFacets'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTags } from '@fortawesome/free-solid-svg-icons'
 import Image from 'next/image'
 
 // riinosite3 tag design
@@ -37,7 +38,7 @@ function variant(text) {
         className: `${CHIP} ${SHADED} px-2`,
         content: (
           <>
-            <FontAwesomeIcon icon="tags" className="text-black dark:text-gray-300 " />
+            <FontAwesomeIcon icon={faTags} className="text-black dark:text-gray-300 " />
             {' ' + text.split(' ').join('-')}
           </>
         ),
