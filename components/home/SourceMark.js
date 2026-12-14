@@ -6,7 +6,7 @@ export default function SourceMark({ source, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
       {source === 'notion' ? (
-        <NotionIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+        <NotionIcon className="notion-icon h-3 w-3 shrink-0" aria-hidden="true" />
       ) : (
         <span className="inline-flex rounded-sm bg-white px-0.5">
           <Image src="/static/images/mdx.webp" width={22} height={9} alt="" />

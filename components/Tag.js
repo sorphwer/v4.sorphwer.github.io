@@ -19,7 +19,7 @@ function variant(text) {
         content: (
           <>
             <NotionIcon
-              className="inline-block h-[14px] w-[14px] align-middle"
+              className="notion-icon inline-block h-[14px] w-[14px] align-middle"
               aria-hidden="true"
             />
             {' ' + text.split(' ').join('-')}
