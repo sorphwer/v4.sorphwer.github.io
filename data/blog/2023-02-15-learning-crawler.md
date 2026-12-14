@@ -42,7 +42,7 @@ Crawler activity usually consists of the following phases.
 
 Some programming languages provide web request libraries, such as Python's Request library, Scrapy and Selenium libraries that are able to achieve the relevant results. They initiate a GET request to the target url and save the returned content (which may be in html, json or other formats). The following shows the basic structure of the crawler implemented by the three frameworks.
 
-![image-20230219162000817](../img/in-post/2023-02-15-learning-crawler/image-20230219162000817.png)
+![image-20230219162000817](/static/images/blog/2023-02-15-learning-crawler/image-20230219162000817.webp)
 
 #### Selenium
 
@@ -50,7 +50,7 @@ Selenium is a browser automation testing framework(actually it is a web browser 
 
 Selenium is unique in its ability to run fully realistic page loading and rendering, and to implement realistic user actions. **This makes Selenium the ultimate choice of crawler framework.**
 
-![image-20230219162130172](../img/in-post/2023-02-15-learning-crawler/image-20230219162130172.png)
+![image-20230219162130172](/static/images/blog/2023-02-15-learning-crawler/image-20230219162130172.webp)
 
 ## 2/3 The legal constraints in China
 

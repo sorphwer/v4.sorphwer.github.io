@@ -1,6 +1,6 @@
 ---
 name: Riino
-avatar: /static/images/logo_Nest.png
+avatar: /static/images/logo-nest.webp
 # occupation: NA
 # company: Deloitte
 # email: sorphwer@gmail.com

@@ -7,9 +7,9 @@ const siteMetadata = {
   theme: 'system', // system, dark or light
   siteUrl: 'https://v4.riino.site',
   siteRepo: 'https://github.com/sorphwer/v4.sorphwer.github.io',
-  siteLogo: '/static/images/logo_Nest.png',
-  image: '/static/images/bg.gif',
-  socialBanner: '/static/images/bg.gif',
+  siteLogo: '/static/images/logo-nest.webp',
+  image: '/static/images/social-banner.png',
+  socialBanner: '/static/images/social-banner.png',
   email: 'sorphwer@gmail.com',
   github: 'https://github.com/sorphwer',
   twitter: 'https://twitter.com/Twitter',

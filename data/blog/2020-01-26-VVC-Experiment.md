@@ -17,7 +17,7 @@ toc: inline
 
 According to [1]:
 
-![Fig. 1: Procedure of VVC](https://riino.site/img/assets/image-20200125131808485.png)
+![Fig. 1: Procedure of VVC](/static/images/blog/2020-01-26-vvc-experiment/image-20200125131808485.webp)
 
 <center>Fig. 1: Procedure of VVC</center>
 There’re 6 main module in VVC procedure, and the like H.265, main compression is in `motion prediction` ,`transform/quantization` and the optimization of `entropy coding`. Also, loop filter plays an important role here, according to [3], the effect of `Adaptive Loop Filter (ALF)` is quite obvious.
@@ -81,19 +81,19 @@ ISP is the latest version of LIP, whose main thought was re-designed in HEVC. IS
 
 ISP is based on LIP, whose purpose is in meeting K, [11]. The main thought is to use intra motion predictor to decrease the size of encoded file.
 
-<img src="https://riino.site/img/assets/image-20200125212734459.png" alt="image-20200125212734459"  />
+<img src="/static/images/blog/2020-01-26-vvc-experiment/image-20200125212734459.webp" alt="image-20200125212734459"  />
 
 <center>Fig. 2 Predictor based on lines in HEVC,[12]</center>
 LIP looks like Intra Prediction in HEVC,([12]): *“At the same time, the residue compensation is introduced to calibrate the prediction of boundary regions in a block when we utilize further reference lines. ”* And in [12],  we can see that the predictor contains a block with a vector, and the approach is to find reference line, and further reference lines are also utilized.
 
 In[11], the authors provided an approach to use a horizontal or vertical to make partitions at these blocks, like figure 3 below.
 
-![image-20200125213116462](https://riino.site/img/assets/image-20200125213116462.png)
+![image-20200125213116462](/static/images/blog/2020-01-26-vvc-experiment/image-20200125213116462.webp)
 
 <center>Fig. 3 Example of the horizontal or vertical division of a block in ref. lines [11]</center>
 Since the approach in [11] do not have a significant limitation of number of partitions, an entropy decoding procedure is used to make prediction for each line:
 
-![image-20200125214322967](https://riino.site/img/assets/image-20200125214322967.png)
+![image-20200125214322967](/static/images/blog/2020-01-26-vvc-experiment/image-20200125214322967.webp)
 
 <center>Fig. 4 Entropy decoding procedure to all partitions in LIP [11]</center>
 Because this procedure have to be run at each line in each partitions, so the complexity will grow with the number of partitions.
@@ -132,7 +132,7 @@ Some proposal ([18]) also said that the cost is still high, with the proposal of
 
 Notice that from [4], which set a limitation: the ISP coding has 64x64 CUs at most. Specific CU size is:
 
-<img src="https://riino.site/img/assets/image-20200126135314357.png" alt="image-20200126135314357" />
+<img src="/static/images/blog/2020-01-26-vvc-experiment/image-20200126135314357.webp" alt="image-20200126135314357" />
 
 <center>Fig. 5 Table of CU size</center>
 ##### .2.2.2.3. ISP in meeting O
@@ -161,7 +161,7 @@ Besides, [6] provided a filter approach with optionally Cubic or Gaussian fliter
 
 According to [0], since ISP is accepted into VTM, we can change it by adding parameters.
 
-![image-20200125132927779](https://riino.site/img/assets/image-20200125132927779.png)
+![image-20200125132927779](/static/images/blog/2020-01-26-vvc-experiment/image-20200125132927779.webp)
 
 <center>Fig. 6 Table of parameters in VTM7</center>
 ### 3.2. Stage 1
@@ -226,26 +226,26 @@ All the data can be found in **evaluation excel file**. Here are some screenshot
 
 ##### 3.3.1.1. RA,10bit
 
-![image-20200127220348815](https://riino.site/img/assets/image-20200127220348815.png)
+![image-20200127220348815](/static/images/blog/2020-01-26-vvc-experiment/image-20200127220348815.webp)
 
 <center>Fig.7 RA result, table by JVET-N1010</center>
 ##### 3.3.1.2. AI,10bit
 
-![image-20200127220427206](https://riino.site/img/assets/image-20200127220427206.png)
+![image-20200127220427206](/static/images/blog/2020-01-26-vvc-experiment/image-20200127220427206.webp)
 
 <center>Fig.8 AI result, table by JVET-N1010</center>
-<img src="https://riino.site/img/assets/image-20200127220702331.png" alt="image-20200127220702331"  />
+<img src="/static/images/blog/2020-01-26-vvc-experiment/image-20200127220702331.webp" alt="image-20200127220702331"  />
 
 <center>Fig.9 AI mode,BD-rate,from top to bottom:Tango,FoodMarket,Campfire. table by JVET-N1010</center>
 
-![image-20200127220859427](https://riino.site/img/assets/image-20200127220859427.png)
+![image-20200127220859427](/static/images/blog/2020-01-26-vvc-experiment/image-20200127220859427.webp)
 
 <center>Fig.10 Y PSNR vs Bitrate,RA,Tango.Plot by JVET-N1010</center>
 ### 3.4. Conclusion
 
 The reference of experiences of evaluation is [3]:
 
-![image-20200127223736993](https://riino.site/img/assets/image-20200127223736993.png)
+![image-20200127223736993](/static/images/blog/2020-01-26-vvc-experiment/image-20200127223736993.webp)
 
 <center>Fig.10 ISP evaluation</center>
 Similar with the standard evaluation result, while we have longer encode/decoder time in average, and PSNR is unsteady, while the degree of changes is close to standard result.

@@ -41,13 +41,13 @@ The threat modeling procedure works from defenders' perspective. The main reason
 
 The TMG shares same idea as to use graph database to store components involved in the scope of analysis to clearly shows what components can be attacked. Here is a **Knowledge Graph** from neo4j's:
 
-![image-20220810154425775](/img/in-post/2022-06-03-Threat-Modeling-using-neo4j/image-20220810154425775.png)
+![image-20220810154425775](/static/images/blog/2022-08-08-threat-modeling-using-neo4j/image-20220810154425775.webp)
 
 <center>Fig. 1: A sample cybersecurity knowledge graph from neo4j</center>
 
 Compared with knowledge graph, the TMG contains less in demonstration the real access network but more isolated potential entry points as individual nodes in the graph. Besides, relationships (i.e. the connection between nodes) represent CVSS rating in certain attack direction via property feature. Based on the type of nodes linked, there could be bidirectional or unidirectional attack(s). We will explain this in **section** **2.4**.
 
-<img src="/img/in-post/2022-08-08-Threat-Modeling-using-neo4j/image-20220822210452511.png" alt="image-20220822210452511" />
+<img src="/static/images/blog/2022-08-08-threat-modeling-using-neo4j/image-20220822210452511.webp" alt="image-20220822210452511" />
 
 <center>Fig. 2: The basic concept of TMG with a simple C/S structure </center>
 
@@ -157,7 +157,7 @@ Based on the C/S model above, from the defender's view , the possible assets cou
 
 Take all facilities as the roots of tree we would like to create later, the final output of this step will be a collection of trees:
 
-<img src="/img/in-post/2022-08-08-Threat-Modeling-using-neo4j/image-20220815163121768.png" alt="image-20220815163121768" />
+<img src="/static/images/blog/2022-08-08-threat-modeling-using-neo4j/image-20220815163121768.webp" alt="image-20220815163121768" />
 
 <center>Fig. 3: Three-layer forest structure from asset list input </center>
 

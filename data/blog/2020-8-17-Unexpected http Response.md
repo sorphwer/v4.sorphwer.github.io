@@ -89,7 +89,7 @@ Thus, the response body will not be parsed.
 
 You will get: (for example, in 401)
 
-![Annotation 2020-08-22 152857](/img/assets/Annotation 2020-08-22 152857.png)
+![Annotation 2020-08-22 152857](/static/images/blog/2020-08-17-unexpected-http-response/annotation-2020-08-22-152857.webp)
 
 Thus, in non-202 cases, you need to access `responseJSON` first:
 

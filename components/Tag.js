@@ -3,7 +3,8 @@ import kebabCase from '@/lib/utils/kebabCase'
 import { filterHref } from '@/lib/utils/postFacets'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTags } from '@fortawesome/free-solid-svg-icons/faTags'
-import Image from 'next/image'
+import Image from './Image'
+import NotionIcon from './social-icons/notion.svg'
 
 // riinosite3 tag design
 const CHIP =
@@ -17,12 +18,9 @@ function variant(text) {
         className: `${CHIP} ${SHADED} bg-violet-700 px-2`,
         content: (
           <>
-            <Image
-              className="brightness-0 filter dark:brightness-200 dark:filter"
-              src="/static/images/notion.svg"
-              width={14}
-              height={14}
-              alt="Notion Blog"
+            <NotionIcon
+              className="inline-block h-[14px] w-[14px] align-middle"
+              aria-hidden="true"
             />
             {' ' + text.split(' ').join('-')}
           </>
@@ -31,7 +29,15 @@ function variant(text) {
     case 'mdx':
       return {
         className: `${CHIP} bg-white p-0`,
-        content: <Image src="/static/images/mdx.png" width={34} height={14} alt="mdx" />,
+        content: (
+          <Image
+            src="/static/images/mdx.webp"
+            width={34}
+            height={14}
+            alt="mdx"
+            className="inline-block align-middle"
+          />
+        ),
       }
     default:
       return {

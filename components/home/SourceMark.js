@@ -1,14 +1,15 @@
-import Image from 'next/image'
+import Image from '../Image'
+import NotionIcon from '../social-icons/notion.svg'
 
 /** Notion / MDX logo plus label, marking where a post's body comes from. */
 export default function SourceMark({ source, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
       {source === 'notion' ? (
-        <Image src="/static/images/notion.svg" width={12} height={12} alt="" />
+        <NotionIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
       ) : (
         <span className="inline-flex rounded-sm bg-white px-0.5">
-          <Image src="/static/images/mdx.png" width={22} height={9} alt="" />
+          <Image src="/static/images/mdx.webp" width={22} height={9} alt="" />
         </span>
       )}
       {source === 'notion' ? 'Notion' : 'MDX'}

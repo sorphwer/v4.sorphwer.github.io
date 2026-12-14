@@ -50,4 +50,4 @@ Therefore, you can change `x-forwarded-for` to purpose new IP source and modify 
 
 After replace the UA and make sure your access to bing.com are not from China you're good to go:
 
-![image-20230315155344754](../img/in-post/2023-03-15-access-new-bing-in-chrome/image-20230315155344754.png)
+![image-20230315155344754](/static/images/blog/2023-03-15-access-new-bing-in-chrome/image-20230315155344754.webp)

@@ -143,7 +143,7 @@ This helps explain why we can use API from https://lxml.de/api/lxml.etree._Eleme
 
 Docx actually will ignore elements it does not know, for example, if we have a word:
 
-![image-20230310200451698](../img/in-post/2023-03-10-insert-anything-in-docx/image-20230310200451698.png)
+![image-20230310200451698](/static/images/blog/2023-03-10-insert-anything-in-docx/image-20230310200451698.webp)
 
 The xml structure under `<w:d>` or `<w:body>` should be :
 

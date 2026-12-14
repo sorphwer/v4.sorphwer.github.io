@@ -83,7 +83,7 @@ One-to-one: $encoder: v(x)→\forall a_1 != a_2 , v(a_1)!=v(a_2)$ $ \exists deco
 
 log（x 的正確集合的數量）=H0（x 的正確集合的數量)
 
-<img src="/img/assets/1569308313629.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/1569308313629.webp"/>
 
 //// 因爲正確集合的性質是在 enc 和 dec 全對，那由於鴿籠，它的量肯定比 Y 籠子的量小。
 
@@ -309,7 +309,7 @@ $$
 
 做了 N 次實驗的典型結果 T：
 
-<img src="/img/assets/1570517684744.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/1570517684744.webp"/>
 
 其 P（T）>1-$\sigma^2/e^2N<\delta$ ,説明了（1 式的上界）
 
@@ -680,7 +680,7 @@ $$
 
 n.d. 如果 x,y 是獨立事件，p(x,y)=p(x)p(y),那麽 log 裏的東西是 1，log1=0，I（X;Y)=0.即 X,Y 之間無 mutual Info.
 
-<img src="/img/assets/IMG_5173.JPG"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/img-5173.webp"/>
 
 ↑ The whole graph represents H(X,Y)
 
@@ -770,7 +770,7 @@ $$
 
 這個小 q 是個 scale quantization
 
-<img src="/img/assets/FFAFC3FE43E3711ED0E51D0089D6AD4A.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/ffafc3fe43e3711ed0e51d0089d6ad4a.webp"/>
 
 該圖叫 rate-distortion curve， 描述 VQ Scheme
 
@@ -1247,13 +1247,13 @@ $$
 (\mathcal{H}(\theta)-\epsilon)N\le K(X)\le(\mathcal{H}(\theta)+\epsilon)N
 $$
 
-<img src="/img/assets/image-20191217153436172.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/image-20191217153436172.webp"/>
 
 we can consider the range of atypical and typical H(X) and K(X) as the diagram above.
 
 Notice that, we have to write a **program** to get all typical S:
 
-<img src="/img/assets/image-20191217153909507.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/image-20191217153909507.webp"/>
 
 And the cost is fixed program cost C, plus logN, plus **Index** ,which is the most highly connected to N.
 
@@ -1349,7 +1349,7 @@ $$
 
 描述一個 prefix 字符串 s 的概率。
 
-<img src="/img/assets/image-20191231155212457.png"/>
+<img src="/static/images/blog/2019-09-17-introduction-of-info-theory/image-20191231155212457.webp"/>
 
 對於計算困難，chaitin 説明了計算困難的 string 是找不到（很難找到）程式的。
 

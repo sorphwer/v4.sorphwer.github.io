@@ -86,7 +86,7 @@ sudo certbot certonly --manual --preferred-challenges dns -d example.com
 
 This will give you a DNS config requirements, and you need to set following DNS record like this.
 
-![image-20241029154448353](../img/in-post/2024-10-29-email-phishing-101/image-20241029154448353.png)
+![image-20241029154448353](/static/images/blog/2024-10-29-email-phishing-101/image-20241029154448353.webp)
 
 **More over, you have to set an A records to let your domain point to your server's IPv4.**
 
@@ -183,7 +183,7 @@ The easiest way to get an SMTP services is to use AWS SES, in free-tier, you can
 
 > We will be using 25 soon, in our own SMTP.
 
-![image-20241029162955857](../img/in-post/2024-10-29-email-phishing-101/image-20241029162955857.png)
+![image-20241029162955857](/static/images/blog/2024-10-29-email-phishing-101/image-20241029162955857.webp)
 
 You might create a sending profile in gophish like this:
 

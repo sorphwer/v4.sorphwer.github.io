@@ -13,5 +13,7 @@ module.exports = {
     'react/prop-types': 0,
     'no-unused-vars': 0,
     'react/no-unescaped-entities': 0,
+    // Static WebP assets intentionally use <img> to bypass /_next/image optimization
+    '@next/next/no-img-element': 'off',
   },
 }

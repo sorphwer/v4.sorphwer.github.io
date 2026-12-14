@@ -30,7 +30,11 @@ export default function S1Intro() {
         }
       >
         <img
-          src="/img/in-post/2026-07-09-hybrid-retrieval-support-ticket/paper_arch.png"
+          src="/static/images/blog/2026-07-09-hybrid-retrieval-support-ticket/paper-arch.webp"
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
           alt={t(
             'Global system architecture: the top half is the online retrieval pipeline (query understanding \u2192 five-channel hybrid retrieval \u2192 post-processing and exit); the bottom half is offline ingestion and infrastructure (Zendesk flows through two pipelines into the Neo4j knowledge graph), with the Vercel proxy asynchronously writing call logs to Cloudflare D1 via after()',
             '\u5168\u5c40\u7cfb\u7edf\u67b6\u6784\uff1a\u4e0a\u534a\u4e3a\u5728\u7ebf\u68c0\u7d22\u6d41\u6c34\u7ebf\uff08\u67e5\u8be2\u7406\u89e3 \u2192 \u4e94\u901a\u9053\u6df7\u5408\u68c0\u7d22 \u2192 \u540e\u5904\u7406\u4e0e\u51fa\u53e3\uff09\uff0c\u4e0b\u534a\u4e3a\u79bb\u7ebf\u53d6\u5165\u4e0e\u57fa\u7840\u8bbe\u65bd\uff08Zendesk \u7ecf\u4e24\u6761 pipeline \u6c47\u5165 Neo4j \u77e5\u8bc6\u56fe\u8c31\uff09\uff0cVercel \u4ee3\u7406\u7ecf after() \u5f02\u6b65\u5199\u8c03\u7528\u65e5\u5fd7\u5230 Cloudflare D1'

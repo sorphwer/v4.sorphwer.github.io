@@ -34,7 +34,7 @@ A store is a 'holder' for current state, in our pattern we can use DI to get thi
 
 In our cases, our facade class will interact with selector and action, compared with the official image in follow.
 
-![image-20200804211140235](/img/assets/image-20200804211140235.png)
+![image-20200804211140235](/static/images/blog/2020-07-25-angular-ngrx/image-20200804211140235.webp)
 
 ## Case study
 
@@ -45,9 +45,9 @@ Suppose we have a component showing a counter's value, it can call facade for **
 3. Tell facade to decrease counter
 4. Tell facade to reset counter
 
-![image-20201015172901041](/img/assets/image-20201015172901041.png)
+![image-20201015172901041](/static/images/blog/2020-07-25-angular-ngrx/image-20201015172901041.webp)
 
-![image-20201015173213724](/img/assets/image-20201015173213724.png)
+![image-20201015173213724](/static/images/blog/2020-07-25-angular-ngrx/image-20201015173213724.webp)
 
 ### Step 1: Action and state format
 

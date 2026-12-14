@@ -1,6 +1,6 @@
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
-import Image from 'next/image'
+import Image from './Image'
 
 export default function Footer() {
   return (
@@ -11,10 +11,10 @@ export default function Footer() {
           {/* <SocialIcon kind="github" href={siteMetadata.github} size="6" /> */}
           <Image
             className="brightness-0 filter  dark:brightness-200 dark:filter"
-            src="/static/images/logo_Nest.png"
+            src="/static/images/logo-nest.webp"
             width={30}
             height={30}
-            alt="Picture of the author"
+            alt="RiinoSite logo"
           />
           {/* <SocialIcon kind="facebook" href={siteMetadata.facebook} size="6" />
           <SocialIcon kind="youtube" href={siteMetadata.youtube} size="6" />

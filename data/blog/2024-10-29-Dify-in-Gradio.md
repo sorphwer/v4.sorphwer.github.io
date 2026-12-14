@@ -15,7 +15,7 @@ tags:
 
 If you are a Dify user you might be suffering from the lack of user control from default chat application page. You have three options when deploying Dify workflow, but none of them supports user control (i.e. login and logout, etc.) and you cannot track the username either.
 
-![image-20241029172304329](../img/in-post/2024-10-29-Dify-in-Gradio/image-20241029172304329.png)
+![image-20241029172304329](/static/images/blog/2024-10-29-dify-in-gradio/image-20241029172304329.webp)
 
 # What you will go through
 
@@ -298,7 +298,7 @@ And you need to go back to Auth0 application settings, we need to add callback u
 
 For example, if you run your FastAPI locally in port 8000, your whitelist should be:
 
-![image-20241030125624215](../img/in-post/2024-10-29-Dify-in-Gradio/image-20241030125624215.png)
+![image-20241030125624215](/static/images/blog/2024-10-29-dify-in-gradio/image-20241030125624215.webp)
 
 Once the Auth0 is well configured, the next thing we need to do is to create a `login` page, which can be also a gradio app:
 
