@@ -2,7 +2,7 @@ import Link from '@/components/Link'
 import formatDate, { SHORT_DATE } from '@/lib/utils/formatDate'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTags } from '@fortawesome/free-solid-svg-icons/faTags'
-import PostArt, { CARD_ART_WIDTH } from './PostArt'
+import PostBanner from './PostBanner'
 
 function CardLabel({ kind, label }) {
   if (kind === 'prev') return <span>&larr; {label}</span>
@@ -47,7 +47,7 @@ export default function RelatedPosts({ posts }) {
                 href={`/blog/${post.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-800/40 dark:hover:border-gray-700"
               >
-                <PostArt seed={post.slug} width={CARD_ART_WIDTH} className="h-40 shrink-0" />
+                <PostBanner seed={post.slug} banner={post.banner} className="h-40 shrink-0" />
                 <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
                   {post.date && (
                     <time

@@ -8,7 +8,7 @@ import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import siteMetadata from '@/data/siteMetadata'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEdit } from '@fortawesome/free-solid-svg-icons/faEdit'
-import PostArt from './PostArt'
+import PostBanner from './PostBanner'
 import PostToc from './PostToc'
 import RelatedPosts from './RelatedPosts'
 import { LangProvider, LangToggle, T } from './lang'
@@ -20,7 +20,7 @@ const postDateTemplate = { weekday: 'long', year: 'numeric', month: 'long', day:
 /**
  * Shared frame for every blog post (MDX prose, Notion, component-built posts):
  *
- *   full-bleed seeded SVG banner (static HTML)
+ *   full-bleed photography banner with on-device parallax (`PostBanner`)
  *   sheet overlapping the banner: title + byline | language toggle + tags
  *   rule
  *   body (`children`, the layout's own wrapper) with the fixed heading rail
@@ -45,9 +45,12 @@ export default function PostArticle({ frontMatter, authorDetails, title, related
       <ScrollTopAndComment />
       <article>
         {/* Full-bleed: centred in the viewport regardless of the container's width. */}
-        <PostArt
+        <PostBanner
           seed={slug}
-          className="ml-[calc(50%-50vw)] h-44 w-screen border-y border-gray-200 dark:border-gray-800 sm:h-56 lg:h-64"
+          banner={frontMatter.banner}
+          interactive
+          priority
+          className="ml-[calc(50%-50vw)] h-56 w-screen border-y border-gray-200 dark:border-gray-800 sm:h-72 lg:h-80"
         />
         {/* The ::before strip carries the shadow so it only falls on the banner overlap. */}
         <div className="relative z-0 -mx-4 -mt-10 rounded-t-2xl bg-white px-4 pt-8 before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-10 before:rounded-t-2xl before:shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.35)] dark:bg-gray-900 sm:mx-auto sm:-mt-16 sm:max-w-[60rem] sm:px-12 sm:pt-10 sm:before:h-16">

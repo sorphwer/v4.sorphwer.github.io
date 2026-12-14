@@ -64,6 +64,19 @@ module.exports = withBundleAnalyzer({
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        source: '/static/vendor/img-auto-parallax/:file*.mjs',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/javascript; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
     ]
   },
   // /tags/<slug> pages were replaced by the home page's filter (lib/utils/postFacets filterHref).

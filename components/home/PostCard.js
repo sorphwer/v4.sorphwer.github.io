@@ -1,7 +1,7 @@
 import Link from '@/components/Link'
 import SeasonIcon from '@/components/SeasonIcon'
 import Tag from '@/components/Tag'
-import PostArt, { CARD_ART_WIDTH } from '@/components/article/PostArt'
+import PostBanner from '@/components/article/PostBanner'
 import formatDate, { SHORT_DATE } from '@/lib/utils/formatDate'
 import kebabCase from '@/lib/utils/kebabCase'
 
@@ -23,9 +23,9 @@ export default function PostCard({ post, activeTags, onTagClick }) {
   const chips = [source, ...topics.sort((a, b) => isActive(b) - isActive(a))].slice(0, CARD_TAGS)
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-800/40 dark:hover:border-gray-700">
-      <PostArt
+      <PostBanner
         seed={slug}
-        width={CARD_ART_WIDTH}
+        banner={post.banner}
         className="aspect-[16/10] shrink-0 border-b border-gray-200 dark:border-gray-800"
       />
       <div className="flex flex-1 flex-col px-6 pt-5 pb-6">

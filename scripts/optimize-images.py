@@ -95,7 +95,11 @@ def main() -> int:
     converted = 0
 
     for src in files:
-        if src.name.lower() in SKIP_FILENAMES or src.suffix.lower() not in SOURCE_EXTS:
+        if (
+            src.name.lower() in SKIP_FILENAMES
+            or src.name.lower().endswith(".depth.png")
+            or src.suffix.lower() not in SOURCE_EXTS
+        ):
             continue
         dest = src.with_name(f"{to_kebab_stem(src.stem)}.webp")
         orig_size, new_size, before_b, after_b = convert_image(src, dest, max_width=args.max_width)
