@@ -5,12 +5,6 @@ import LivingAsciiOverlay from './LivingAsciiOverlay'
 const PARALLAX_SCRIPT_SRC = '/static/vendor/img-auto-parallax/define.mjs'
 const BANNER_STRENGTH = 0.035
 
-const ASCII_MODES = [
-  { key: 'overlay', label: 'ASCII+3D' },
-  { key: 'full', label: 'ASCII' },
-  { key: 'off', label: '3D' },
-]
-
 function ensureParallaxDefined() {
   if (typeof window === 'undefined' || !('customElements' in window)) return
   if (window.customElements.get('img-auto-parallax')) return
@@ -37,7 +31,7 @@ export default function PostBanner({
 }) {
   const asset = getPostBanner(seed, banner)
   const loading = priority ? 'eager' : 'lazy'
-  const [asciiMode, setAsciiMode] = useState('overlay')
+  const [asciiStrength, setAsciiStrength] = useState(100)
   const parallaxRef = useRef(null)
 
   useEffect(() => {
@@ -79,35 +73,30 @@ export default function PostBanner({
             objectPosition: 'center',
           }}
         />
-        {asciiMode !== 'off' && (
+        {asciiStrength > 0 && (
           <LivingAsciiOverlay
             src={asset.src}
             depthSrc={asset.depthSrc}
             parallaxRef={parallaxRef}
-            mode={asciiMode}
+            intensity={asciiStrength / 100}
             strength={BANNER_STRENGTH}
             focus={0.5}
           />
         )}
-        <div
-          role="group"
-          aria-label="Banner render mode"
-          className="absolute top-3 right-3 z-10 flex items-center gap-0.5 rounded-full border border-white/15 bg-black/40 p-0.5 text-[11px] font-medium text-white/80 opacity-75 backdrop-blur-sm transition-opacity hover:opacity-100"
-        >
-          {ASCII_MODES.map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={asciiMode === key}
-              onClick={() => setAsciiMode(key)}
-              className={`rounded-full px-2 py-0.5 transition-colors ${
-                asciiMode === key ? 'bg-white/20 text-white' : 'hover:text-white'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <label className="absolute top-3 right-3 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white/90 opacity-80 backdrop-blur-sm transition-opacity hover:opacity-100">
+          <span>ASCII</span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={asciiStrength}
+            onChange={(e) => setAsciiStrength(Number(e.target.value))}
+            aria-label="ASCII overlay intensity"
+            className="h-1 w-24 cursor-pointer accent-white"
+          />
+          <span className="w-8 text-right tabular-nums">{asciiStrength}%</span>
+        </label>
       </div>
     )
   }

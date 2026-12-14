@@ -22,7 +22,7 @@ precision mediump float;
 
 uniform sampler2D tColor, tDepth, tMap, tAtlas;
 uniform vec2 uRes, uFitScale, uFitOffset, uShift, uVel, uWind;
-uniform float uZoom, uFocus, uTime, uOpacityMode;
+uniform float uZoom, uFocus, uTime, uIntensity;
 
 const float TAU = 6.28318530718;
 const float PI = 3.14159265359;
@@ -126,7 +126,7 @@ void main() {
   vec2 vg = (uvOut - 0.5) * vec2(1.15, 0.85);
   col *= 1.0 - 0.22 * pow(clamp(dot(vg, vg) * 2.4, 0.0, 1.0), 1.6);
 
-  float alpha = mix(mix(0.24, 0.86, step(0.5, m)), 1.0, uOpacityMode);
+  float alpha = mix(0.24, 0.86, step(0.5, m)) * clamp(uIntensity, 0.0, 1.0);
   gl_FragColor = vec4(col, alpha);
 }
 `
@@ -149,19 +149,19 @@ export default function LivingAsciiOverlay({
   src,
   depthSrc,
   parallaxRef,
-  mode = 'overlay',
+  intensity = 1,
   strength = 0.035,
   focus = 0.5,
 }) {
   const canvasRef = useRef(null)
-  const modeRef = useRef(mode)
+  const intensityRef = useRef(intensity)
   const drawOnceRef = useRef(null)
 
-  modeRef.current = mode
+  intensityRef.current = intensity
 
   useEffect(() => {
     if (drawOnceRef.current) drawOnceRef.current()
-  }, [mode])
+  }, [intensity])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -300,7 +300,7 @@ export default function LivingAsciiOverlay({
     const uZoom = gl.getUniformLocation(program, 'uZoom')
     const uFocus = gl.getUniformLocation(program, 'uFocus')
     const uTime = gl.getUniformLocation(program, 'uTime')
-    const uOpacityMode = gl.getUniformLocation(program, 'uOpacityMode')
+    const uIntensity = gl.getUniformLocation(program, 'uIntensity')
 
     const syncCanvasSize = () => {
       const w = Math.max(1, Math.round(canvas.clientWidth))
@@ -357,7 +357,7 @@ export default function LivingAsciiOverlay({
       gl.uniform1f(uZoom, zoom)
       gl.uniform1f(uFocus, focus)
       gl.uniform1f(uTime, phase)
-      gl.uniform1f(uOpacityMode, modeRef.current === 'full' ? 1.0 : 0.0)
+      gl.uniform1f(uIntensity, Math.max(0, Math.min(1, intensityRef.current)))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
