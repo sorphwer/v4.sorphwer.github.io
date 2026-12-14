@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { getPostBanner } from '@/lib/banners'
 import LivingAsciiOverlay from './LivingAsciiOverlay'
 
 const PARALLAX_SCRIPT_SRC = '/static/vendor/img-auto-parallax/define.mjs'
 const BANNER_STRENGTH = 0.035
+const ASCII_INTENSITY = 0.87
 
 function ensureParallaxDefined() {
   if (typeof window === 'undefined' || !('customElements' in window)) return
@@ -31,7 +32,6 @@ export default function PostBanner({
 }) {
   const asset = getPostBanner(seed, banner)
   const loading = priority ? 'eager' : 'lazy'
-  const [asciiStrength, setAsciiStrength] = useState(100)
   const parallaxRef = useRef(null)
 
   useEffect(() => {
@@ -42,11 +42,13 @@ export default function PostBanner({
 
   if (interactive) {
     return (
-      <div className={`relative overflow-hidden bg-gray-100 dark:bg-gray-900 ${className}`}>
+      <div
+        aria-hidden="true"
+        className={`relative overflow-hidden bg-gray-100 dark:bg-gray-900 ${className}`}
+      >
         <img
           src={asset.src}
           alt=""
-          aria-hidden="true"
           loading={loading}
           decoding="async"
           className="absolute inset-0 block h-full w-full object-cover object-center"
@@ -54,7 +56,6 @@ export default function PostBanner({
         <img-auto-parallax
           ref={parallaxRef}
           key={asset.src}
-          aria-hidden="true"
           src={asset.src}
           src-depth={asset.depthSrc || undefined}
           alt=""
@@ -73,30 +74,14 @@ export default function PostBanner({
             objectPosition: 'center',
           }}
         />
-        {asciiStrength > 0 && (
-          <LivingAsciiOverlay
-            src={asset.src}
-            depthSrc={asset.depthSrc}
-            parallaxRef={parallaxRef}
-            intensity={asciiStrength / 100}
-            strength={BANNER_STRENGTH}
-            focus={0.5}
-          />
-        )}
-        <label className="absolute top-3 right-3 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white/90 opacity-80 backdrop-blur-sm transition-opacity hover:opacity-100">
-          <span>ASCII</span>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={asciiStrength}
-            onChange={(e) => setAsciiStrength(Number(e.target.value))}
-            aria-label="ASCII overlay intensity"
-            className="h-1 w-24 cursor-pointer accent-white"
-          />
-          <span className="w-8 text-right tabular-nums">{asciiStrength}%</span>
-        </label>
+        <LivingAsciiOverlay
+          src={asset.src}
+          depthSrc={asset.depthSrc}
+          parallaxRef={parallaxRef}
+          intensity={ASCII_INTENSITY}
+          strength={BANNER_STRENGTH}
+          focus={0.5}
+        />
       </div>
     )
   }
