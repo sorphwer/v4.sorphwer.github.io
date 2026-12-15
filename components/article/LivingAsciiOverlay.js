@@ -127,7 +127,11 @@ void main() {
   col *= 1.0 - 0.22 * pow(clamp(dot(vg, vg) * 2.4, 0.0, 1.0), 1.6);
 
   float alpha = mix(0.24, 0.86, step(0.5, m)) * clamp(uIntensity, 0.0, 1.0);
-  gl_FragColor = vec4(col, alpha);
+  // Output premultiplied alpha. Some compositors (Safari/CoreAnimation, and
+  // Chrome's hardware overlay path on Windows) ignore premultipliedAlpha=false
+  // for the swap chain and composite the canvas as if it were already
+  // premultiplied, which turns the translucent fill into a bright wash.
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
 }
 `
 
@@ -171,7 +175,10 @@ export default function LivingAsciiOverlay({
       alpha: true,
       antialias: false,
       depth: false,
-      premultipliedAlpha: false,
+      // The shader writes premultiplied colour; asking for the default
+      // (premultiplied) surface keeps Safari and Windows Chrome compositing
+      // the translucent ASCII layer the same way as macOS Chrome.
+      premultipliedAlpha: true,
     })
     if (!gl) return undefined
 
