@@ -42,14 +42,14 @@ line:where(:not(.glance *, .paper *, .post-art *)) {
 g text:where(:not(.glance *, .paper *, .post-art *)) {
   fill: var(--post-title-color) !important;
 }
-article svg:where(:not(.glance *, .paper *, .post-art *, .notion-icon)) {
+article svg:where(:not(.glance *, .paper *, .post-art *, .notion-icon, .notion-logo)) {
   @apply font-rs;
   @apply text-sm;
   @apply text-center;
   @apply border-red-50;
 }
 
-article path:where(:not(.glance *, .paper *, .post-art *, .notion-icon *)) {
+article path:where(:not(.glance *, .paper *, .post-art *, .notion-icon *, .notion-logo *)) {
   /* stroke: var(--text) !important; */
   @apply !stroke-black;
   @apply dark:!stroke-white;
