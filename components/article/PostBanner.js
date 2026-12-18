@@ -19,14 +19,16 @@ function ensureParallaxDefined() {
 }
 
 /**
- * Post banner & card cover backed by static photography WebP assets and
- * precompiled depth maps via `<img-auto-parallax>` + 3D-synced `LivingAsciiOverlay`
- * when `interactive` is true.
+ * Post banner & card cover backed by static photography WebP assets:
+ * - `interactive`: 3D depth parallax via `<img-auto-parallax>` + 3D-synced `LivingAsciiOverlay`
+ * - `ascii`: 2D directional `LivingAsciiOverlay` without 3D depth parallax
+ * - default: static `<img>` cover
  */
 export default function PostBanner({
   seed,
   banner,
   interactive = false,
+  ascii = false,
   priority = false,
   className = '',
 }) {
@@ -82,6 +84,24 @@ export default function PostBanner({
           strength={BANNER_STRENGTH}
           focus={0.5}
         />
+      </div>
+    )
+  }
+
+  if (ascii) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`relative overflow-hidden bg-gray-100 dark:bg-gray-900 ${className}`}
+      >
+        <img
+          src={asset.src}
+          alt=""
+          loading={loading}
+          decoding="async"
+          className="block h-full w-full object-cover object-center"
+        />
+        <LivingAsciiOverlay src={asset.src} intensity={ASCII_INTENSITY} />
       </div>
     )
   }

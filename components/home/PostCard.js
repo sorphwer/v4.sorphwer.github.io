@@ -26,6 +26,7 @@ export default function PostCard({ post, activeTags, onTagClick }) {
       <PostBanner
         seed={slug}
         banner={post.banner}
+        ascii
         className="aspect-[16/10] shrink-0 border-b border-gray-200 dark:border-gray-800"
       />
       <div className="flex flex-1 flex-col px-6 pt-5 pb-6">
