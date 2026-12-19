@@ -1,9 +1,9 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "RiinoSite",
+  "short_name": "RiinoSite",
   "icons": [
     {
-      "src": "/static/favicons/android-chrome-96x96.png",
+      "src": "/static/favicons/android-chrome-96x96.png?v=2",
       "sizes": "96x96",
       "type": "image/png"
     }
